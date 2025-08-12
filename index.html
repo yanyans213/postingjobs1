@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Posting System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-form">
+                <h2>Job Posting System</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h3>Job Posting Dashboard</h3>
+            </div>
+            <div class="nav-actions">
+                <button id="addJobBtn" class="btn btn-primary">Add New Job</button>
+                <button id="addUserBtn" class="btn btn-success">Add New User</button>
+                <button id="manageUsersBtn" class="btn btn-info">Manage Users</button>
+                <button id="downloadReportBtn" class="btn btn-info">Print Report</button>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2>Job Listings</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <h4 id="totalJobs">0</h4>
+                        <p>Total Jobs</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="activeJobs">0</h4>
+                        <p>Active Jobs</p>
+                    </div>
+                </div>
+            </div>
+
+       
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="filterDateStart">Date From:</label>
+                    <input type="date" id="filterDateStart" autocomplete="off">
+                </div>
+                <div class="filter-group">
+                    <label for="filterDateEnd">Date To:</label>
+                    <input type="date" id="filterDateEnd" autocomplete="off">
+                </div>
+                <div class="filter-group">
+                    <label for="filterColor">Color:</label>
+                    <select id="filterColor" autocomplete="off">
+                        <option value="">All Colors</option>
+                        <option value="Red">Red</option>
+                        <option value="Blue">Blue</option>
+                        <option value="Green">Green</option>
+                        <option value="Yellow">Yellow</option>
+                        <option value="Orange">Orange</option>
+                        <option value="Purple">Purple</option>
+                        <option value="Black">Black</option>
+                        <option value="White">White</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterStatus">Status:</label>
+                    <select id="filterStatus" autocomplete="off">
+                        <option value="">All Statuses</option>
+                        <option value="Lodge">Lodge</option>
+                        <option value="Marine">Marine</option>
+                        <option value="Examiner">Examiner</option>
+                        <option value="Appraiser">Appraiser</option>
+                        <option value="Final">Final</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterPort">Port:</label>
+                    <select id="filterPort" autocomplete="off">
+                        <option value="">All Ports</option>
+                        <option value="MCT - Mindanao Container Terminal">MCT - Mindanao Container Terminal</option>
+                        <option value="LGICT - Laguna Gateway Terminal">LGICT - Laguna Gateway Terminal</option>
+                        <option value="VCT - Visayas Container Terminal">VCT - Visayas Container Terminal</option>
+                        <option value="MGT - Matadi Gateway Terminal">MGT - Matadi Gateway Terminal</option>
+                        <option value="SPICT - South Pacific Internatinal Container">SPICT - South Pacific Internatinal Container</option>
+                        <option value="MITL - Motukea International Terminal">MITL - Motukea International Terminal</option>
+                        <option value="BICT - Batumi International Container Terminal">BICT - Batumi International Container Terminal</option>
+                        <option value="OMT - Onne Multipurpose Terminal">OMT - Onne Multipurpose Terminal</option>
+                        <option value="TecPlata - TecPlata S.A.">TecPlata - TecPlata S.A.</option>
+                        <option value="AGCT - Adriatic Gate Container Terminal">AGCT - Adriatic Gate Container Terminal</option>
+                        <option value="MICT - Manila International Container Terminal">MICT - Manila International Container Terminal</option>
+                        <option value="NORTHPORT - Manila North Harbor Port International Terminal">NORTHPORT - Manila North Harbor Port International Terminal</option>
+                        <option value="SBITC - Subic Bay International Terminals">SBITC - Subic Bay International Terminals</option>
+                        <option value="POM - Port of Manila">POM - Port of Manila</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterSection">Section:</label>
+                    <select id="filterSection" autocomplete="off">
+                        <option value="">All Sections</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterEntryNo">Entry No.:</label>
+                    <input type="text" id="filterEntryNo" placeholder="Search entry no." autocomplete="off">
+                </div>
+                <div class="filter-group">
+                    <label for="filterContainerSize">Container Size:</label>
+                    <select id="filterContainerSize" autocomplete="off">
+                        <option value="">All Sizes</option>
+                        <option value="1x20">1x20</option>
+                        <option value="1x40">1x40</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button id="applyFiltersBtn" class="btn btn-primary">Apply Filters</button>
+                    <button id="clearFiltersBtn" class="btn btn-secondary">Clear Filters</button>
+                </div>
+            </div>
+
+            <div class="jobs-table-container">
+                <table class="jobs-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="date">Date</th>
+                            <th>Entry No.</th>
+                            <th>Container No.</th>
+                            <th>Container Size</th>
+                            <th>Port</th>
+                            <th class="sortable" data-sort="section">Section</th>
+                            <th class="sortable" data-sort="status">Status</th>
+                            <th class="sortable" data-sort="color">Color</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobsTableBody">
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="addJobPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h3>Add New Job</h3>
+            </div>
+            <div class="nav-actions">
+                <button id="backToDashboard" class="btn btn-secondary">Back to Dashboard</button>
+            </div>
+        </nav>
+
+        <div class="form-container">
+            <form id="addJobForm" class="job-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobDate">Date</label>
+                        <input type="date" id="jobDate" name="date" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobColor">Color</label>
+                        <select id="jobColor" name="color" autocomplete="off" required>
+                            <option value="">Select Color</option>
+                            <option value="Red">Red</option>
+                            <option value="Blue">Blue</option>
+                            <option value="Green">Green</option>
+                            <option value="Yellow">Yellow</option>
+                            <option value="Orange">Orange</option>
+                            <option value="Purple">Purple</option>
+                            <option value="Black">Black</option>
+                            <option value="White">White</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobPort">Port</label>
+                        <select id="jobPort" name="port" autocomplete="off" required>
+                            <option value="">Select Port</option>
+                            <option value="MCT - Mindanao Container Terminal">MCT - Mindanao Container Terminal</option>
+                            <option value="LGICT - Laguna Gateway Terminal">LGICT - Laguna Gateway Terminal</option>
+                            <option value="VCT - Visayas Container Terminal">VCT - Visayas Container Terminal</option>
+                            <option value="MGT - Matadi Gateway Terminal">MGT - Matadi Gateway Terminal</option>
+                            <option value="SPICT - South Pacific Internatinal Container">SPICT - South Pacific Internatinal Container</option>
+                            <option value="MITL - Motukea International Terminal">MITL - Motukea International Terminal</option>
+                            <option value="BICT - Batumi International Container Terminal">BICT - Batumi International Container Terminal</option>
+                            <option value="OMT - Onne Multipurpose Terminal">OMT - Onne Multipurpose Terminal</option>
+                            <option value="TecPlata - TecPlata S.A.">TecPlata - TecPlata S.A.</option>
+                            <option value="AGCT - Adriatic Gate Container Terminal">AGCT - Adriatic Gate Container Terminal</option>
+                            <option value="MICT - Manila International Container Terminal">MICT - Manila International Container Terminal</option>
+                            <option value="NORTHPORT - Manila North Harbor Port International Terminal">NORTHPORT - Manila North Harbor Port International Terminal</option>
+                            <option value="SBITC - Subic Bay International Terminals">SBITC - Subic Bay International Terminals</option>
+                            <option value="POM - Port of Manila">POM - Port of Manila</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobStatus">Status</label>
+                        <select id="jobStatus" name="status" autocomplete="off" required>
+                            <option value="">Select Status</option>
+                            <option value="Lodge">Lodge</option>
+                            <option value="Marine">Marine</option>
+                            <option value="Examiner">Examiner</option>
+                            <option value="Appraiser">Appraiser</option>
+                            <option value="Final">Final</option>
+                            <option value="Done">Done</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobSection">Section</label>
+                        <select id="jobSection" name="section" autocomplete="off" required>
+                            <option value="">Select Section</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="15">15</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobEntryNo">Entry No.</label>
+                        <input type="text" id="jobEntryNo" name="entryNo" placeholder="Enter entry number" autocomplete="off" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="jobContainerNo">Container No.</label>
+                    <input type="text" id="jobContainerNo" name="containerNo" placeholder="Enter container number" autocomplete="off" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="jobContainerSize">Container Size</label>
+                    <select id="jobContainerSize" name="containerSize" autocomplete="off">
+                        <option value="">Select Container Size (Optional)</option>
+                        <option value="1x20">1x20</option>
+                        <option value="1x40">1x40</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="jobRemarks">Remarks</label>
+                    <textarea id="jobRemarks" name="remarks" rows="4" placeholder="Enter any additional remarks or notes" autocomplete="off"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="jobPrivateRemarks">Private Remarks</label>
+                    <textarea id="jobPrivateRemarks" name="privateRemarks" rows="4" placeholder="Enter private remarks (optional)" autocomplete="off"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label for="jobPrivateRemarksPasscode">Private Remarks Passcode (Optional)</label>
+                    <input type="password" id="jobPrivateRemarksPasscode" name="privateRemarksPasscode" placeholder="Enter passcode for private remarks" autocomplete="new-password">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="jobPdfFile">Attach PDF File (Optional)</label>
+                    <input type="file" id="jobPdfFile" name="pdfFile" accept="application/pdf" autocomplete="off">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Job</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Job Details</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="jobModalBody">
+                <form id="editJobForm" class="edit-form">
+                    <div class="form-group">
+                        <label for="editDate">Date</label>
+                        <input type="date" id="editDate" name="date" autocomplete="off" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="editColor">Color</label>
+                        <select id="editColor" name="color" autocomplete="off" required disabled>
+                            <option value="Red">Red</option>
+                            <option value="Blue">Blue</option>
+                            <option value="Green">Green</option>
+                            <option value="Yellow">Yellow</option>
+                            <option value="Orange">Orange</option>
+                            <option value="Purple">Purple</option>
+                            <option value="Black">Black</option>
+                            <option value="White">White</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPort">Port</label>
+                        <select id="editPort" name="port" autocomplete="off" required disabled>
+                            <option value="MCT - Mindanao Container Terminal">MCT - Mindanao Container Terminal</option>
+                            <option value="LGICT - Laguna Gateway Terminal">LGICT - Laguna Gateway Terminal</option>
+                            <option value="VCT - Visayas Container Terminal">VCT - Visayas Container Terminal</option>
+                            <option value="MGT - Matadi Gateway Terminal">MGT - Matadi Gateway Terminal</option>
+                            <option value="SPICT - South Pacific Internatinal Container">SPICT - South Pacific Internatinal Container</option>
+                            <option value="MITL - Motukea International Terminal">MITL - Motukea International Terminal</option>
+                            <option value="BICT - Batumi International Container Terminal">BICT - Batumi International Container Terminal</option>
+                            <option value="OMT - Onne Multipurpose Terminal">OMT - Onne Multipurpose Terminal</option>
+                            <option value="TecPlata - TecPlata S.A.">TecPlata - TecPlata S.A.</option>
+                            <option value="AGCT - Adriatic Gate Container Terminal">AGCT - Adriatic Gate Container Terminal</option>
+                            <option value="MICT - Manila International Container Terminal">MICT - Manila International Container Terminal</option>
+                            <option value="NORTHPORT - Manila North Harbor Port International Terminal">NORTHPORT - Manila North Harbor Port International Terminal</option>
+                            <option value="SBITC - Subic Bay International Terminals">SBITC - Subic Bay International Terminals</option>
+                            <option value="POM - Port of Manila">POM - Port of Manila</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStatus">Status</label>
+                        <select id="editStatus" name="status" autocomplete="off" required disabled>
+                            <option value="Lodge">Lodge</option>
+                            <option value="Marine">Marine</option>
+                            <option value="Examiner">Examiner</option>
+                            <option value="Appraiser">Appraiser</option>
+                            <option value="Final">Final</option>
+                            <option value="Done">Done</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSection">Section</label>
+                        <select id="editSection" name="section" autocomplete="off" required disabled>
+                            
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEntryNo">Entry No.</label>
+                        <input type="text" id="editEntryNo" name="entryNo" autocomplete="off" required readonly>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="editContainerNo">Container No.</label>
+                        <input type="text" id="editContainerNo" name="containerNo" autocomplete="off" required readonly>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="editContainerSize">Container Size</label>
+                        <select id="editContainerSize" name="containerSize" autocomplete="off" disabled>
+                            <option value="">Select Container Size (Optional)</option>
+                            <option value="1x20">1x20</option>
+                            <option value="1x40">1x40</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="editRemarks">Remarks</label>
+                        <textarea id="editRemarks" name="remarks" rows="3" autocomplete="off" readonly></textarea>
+                    </div>
+
+                    
+                    <div class="form-group full-width" id="privateRemarksLocked" style="display: block;">
+                        <label>Private Remarks</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="password" id="privateRemarksUnlockPasscode" placeholder="Enter passcode to unlock" autocomplete="off" style="flex-grow: 1;">
+                            <button type="button" class="btn btn-info" id="unlockPrivateRemarksBtn">Unlock</button>
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;">Enter the passcode to view/edit private remarks.</p>
+                    </div>
+
+                     
+                    <div class="form-group full-width" id="privateRemarksUnlocked" style="display: none;">
+                        <label for="editPrivateRemarks">Private Remarks</label>
+                        <textarea id="editPrivateRemarks" name="privateRemarks" rows="3" autocomplete="off" readonly></textarea>
+                        <label for="editPrivateRemarksPasscode" style="margin-top: 1rem;">Private Remarks Passcode (Leave blank to keep current)</label>
+                        <input type="password" id="editPrivateRemarksPasscode" name="privateRemarksPasscode" placeholder="Change passcode (optional)" autocomplete="new-password" readonly>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Attached PDF File</label>
+                        <div id="pdfFileDisplay" style="margin-top: 0.5rem;">
+                             PDF link will be populated here 
+                        </div>
+                        <label for="editPdfFile" style="margin-top: 1rem;">Upload New PDF (Optional)</label>
+                        <input type="file" id="editPdfFile" name="pdfFile" accept="application/pdf" autocomplete="off" disabled>
+                        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;">Uploading a new PDF will replace the existing one.</p>
+                    </div>
+
+                    <div class="form-group full-width" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee; color: #666; font-size: 0.9rem;">
+                        <strong>Created:</strong> <span id="jobCreatedAt"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button type="button" class="btn btn-secondary" onclick="jobSystem.closeModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" id="editJobButton">Edit</button>
+                <button type="button" class="btn btn-primary" id="saveJobChangesButton" style="display: none;" onclick="jobSystem.saveJobEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Updated User Registration Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <span class="close" id="closeUserModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm" class="user-form">
+                    <div class="form-group">
+                        <label for="newUsername">Username</label>
+                        <input type="text" id="newUsername" name="username" placeholder="Enter username" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Password</label>
+                        <input type="password" id="newPassword" name="password" placeholder="Enter password" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newUserRole">User Role</label>
+                        <select id="newUserRole" name="role" autocomplete="off" required>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelUserBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveUserBtn">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Modal -->
+    <div id="userManagementModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3>User Management</h3>
+                <span class="close" id="closeUserManagementModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="closeUserManagementBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit User</h3>
+                <span class="close" id="closeEditUserModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm" class="user-form">
+                    <input type="hidden" id="editUserId" name="userId">
+                    <div class="form-group">
+                        <label for="editUsername">Username</label>
+                        <input type="text" id="editUsername" name="username" placeholder="Enter username" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editUserPassword">New Password (leave blank to keep current)</label>
+                        <input type="password" id="editUserPassword" name="password" placeholder="Enter new password" autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="editUserRole">User Role</label>
+                        <select id="editUserRole" name="role" autocomplete="off" required>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelEditUserBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveEditUserBtn">Update User</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
